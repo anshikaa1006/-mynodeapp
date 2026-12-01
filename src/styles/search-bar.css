@@ -1,0 +1,8 @@
+.search-bar { height: 40px; width: min(100%, 430px); display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid transparent; border-radius: 9px; background: #f5f7fb; color: #8792a4; transition: border-color .2s, background .2s; }
+.search-bar:focus-within { border-color: #aac3ff; background: var(--surface); }
+.search-bar input { min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 13px; }
+.search-bar input::placeholder { color: #9aa4b4; }
+.search-bar input::-webkit-search-cancel-button { display: none; }
+.search-bar__shortcut { margin-left: auto; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: #939eae; font-size: 10px; white-space: nowrap; }
+.search-bar__clear { display: grid; width: 23px; height: 23px; place-items: center; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #8995a8; }
+.search-bar__clear:hover { background: var(--line); }

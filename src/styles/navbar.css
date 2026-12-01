@@ -1,0 +1,45 @@
+.topbar { position: fixed; z-index: 20; top: 0; right: 0; left: 0; display: grid; height: 72px; grid-template-columns: 252px minmax(200px, 1fr) 252px; align-items: center; gap: 28px; padding: 0 28px 0 22px; border-bottom: 1px solid var(--line); background: var(--surface); transition: background-color .2s; }
+.topbar__brand, .topbar__actions, .brand { display: flex; align-items: center; }
+.topbar__brand { gap: 13px; }
+.brand { gap: 10px; width: fit-content; }
+.brand__mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: linear-gradient(145deg, #397bff, #2456d7); color: white; box-shadow: 0 3px 7px rgba(37, 99, 235, .22); }
+.brand__name { color: #253247; font-family: Manrope, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -1px; }
+.brand__name > span { color: var(--blue); }
+.topbar__search { display: flex; justify-content: center; }
+.topbar__actions { justify-content: flex-end; gap: 11px; }
+.icon-button { position: relative; display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; padding: 0; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #6d798c; transition: background .18s, color .18s; }
+.icon-button:hover { background: var(--soft); color: var(--blue); }
+.topbar__menu { display: none; }
+.topbar__new { display: flex; height: 37px; align-items: center; gap: 7px; padding: 0 11px; border: 1px solid #e4e9f1; border-radius: 8px; background: var(--surface); color: #4a5870; font-size: 12px; font-weight: 600; transition: border-color .18s, color .18s; }
+.topbar__new:hover { border-color: #aac3ff; color: var(--blue); }
+.notification-dot { position: absolute; top: 7px; right: 7px; width: 7px; height: 7px; border: 1.5px solid var(--surface); border-radius: 50%; background: #f07474; }
+.topbar__login { display: flex; height: 38px; align-items: center; gap: 7px; padding: 0 12px; border-radius: 8px; background: #eef4ff; color: #2857c9; font-size: 12px; font-weight: 600; transition: background .18s; }
+.topbar__login:hover { background: #dfeaff; }
+.theme-root[data-theme='dark'] .brand__name { color: var(--text); }
+.theme-root[data-theme='dark'] .topbar__login { background: #23375c; color: #a9c5ff; }
+.theme-root[data-theme='dark'] .topbar__new { border-color: var(--line); color: var(--text); }
+
+@media (max-width: 900px) {
+  .topbar { grid-template-columns: 210px minmax(150px, 1fr) auto; gap: 16px; }
+  .topbar__new { width: 38px; justify-content: center; padding: 0; }
+  .topbar__new span { display: none; }
+}
+@media (max-width: 760px) {
+  .topbar { height: 64px; grid-template-columns: 1fr auto; gap: 10px; padding: 0 15px; }
+  .topbar__menu { display: grid; }
+  .topbar__brand { gap: 7px; }
+  .brand { gap: 7px; }
+  .brand__name { font-size: 17px; }
+  .brand__mark { width: 31px; height: 31px; }
+  .topbar__search { position: absolute; top: 72px; right: 14px; left: 14px; z-index: 2; }
+  .search-bar { height: 38px; max-width: none; box-shadow: 0 2px 6px rgba(30, 52, 89, .04); }
+  .topbar__actions { gap: 5px; }
+  .topbar__new, .topbar__notification { display: none; }
+  .topbar__login { height: 34px; padding: 0 9px; }
+  .theme-toggle { width: 35px; height: 35px; }
+}
+@media (max-width: 360px) {
+  .topbar { padding: 0 10px; }
+  .topbar__login { gap: 4px; padding: 0 7px; font-size: 11px; }
+  .topbar__actions { gap: 3px; }
+}

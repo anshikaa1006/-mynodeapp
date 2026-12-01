@@ -1,0 +1,13 @@
+.dashboard {
+  display: grid;
+  width: min(100%, 1200px);
+  min-height: calc(100vh - 128px);
+  margin: 0 auto;
+  place-items: center;
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    min-height: calc(100vh - 146px);
+  }
+}
