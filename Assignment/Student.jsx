@@ -1,48 +1,72 @@
-import { useNavigate } from "react-router-dom";
-import { useStudentStore } from "./useStudentStore";
-import { useAuthStore } from "./useAuthStore";
-import { toast } from "react-toastify";
+import { create } from "zustand";
+import { supabase } from "./supabaseClient";
+export const useNotesStore = create((set) => ({
+    notes:[],
+    loading: false,
+    error: null,
 
-export default function Students() {
-  const user = useAuthStore((s) => s.user);
+    fetchNotes: async () => {
+        set({ loading: true, error:null});
+        const {data, error} = await supabase
+        .from("notes")
+        .select("*")
+        .order("created_at", {ascending:false});
 
-  const displayName =
-    user?.user_metadata?.name ?? user?.email ?? "";
+        if(error){
+            set({error:error.message,loading:false});
+        }
+        else{
+            set({notes: data,loading:false});
+        }
+    },
 
-  const logout = useAuthStore((s) => s.signOut);
-  const clearRecords = useStudentStore((s) => s.clearRecords);
+    addNote: async(title, content, user_id) => {
+        set({error: null});
+        const {data, error } = await supabase
+        .from("notes")
+        .insert([{ title, content, user_id}])
+        .select()
+        .single();
 
-  const navigate = useNavigate();
+        if(error) {
+            set({ error:error.message});
+        }
+        else{
+            set((state) => ({notes: [data, ...state.notes] }));
+        }
+    },
 
-  async function handleLogout() {
-    const result = await logout();
+    updateNote: async (id, title, content) => {
+        set({error: null});
+        const {data, error} =await supabase
+        .from("notes")
+        .update({title, content})
+        .eq("id",id)
+        .select()
+        .single();
 
-    if (result.success) {
-      clearRecords();
-      toast.success("Signed Out successfully!");
-      navigate("/");
-    } else {
-      toast.error(result.message);
-    }
-  }
+        if(error){
+            set({ error: error.message});
+        }
+        else{
+            set((state) => ({
+                notes: state.notes.map((note) => (note.id === id ? data:note)),
+            }));
+        }
+    },
 
-  return (
-    <div className="hf fy">
-      <header className="h5 bg50 fxc jsb p2">
-        <div>Logo</div>
+    deleteNote: async (id) => {
+        set({error:null});
+        const {error } =await supabase.from("notes").delete().eq("id",id);
 
-        <div className="fxc jsb">
-          {displayName}
-
-          <button onClick={handleLogout}>
-            Logout
-          </button>
-        </div>
-      </header>
-
-      <section className="p2">
-        <h3>Students Exam Result</h3>
-      </section>
-    </div>
-  );
-}
+        if(error) {
+            set({error: error.message});
+        }
+        else{
+            set((state) => ({
+                notes: state.notes.filter((note) => note.id !==id),
+            }));
+        }
+    },
+    clearNotes: () => set({ notes:[], error:null}),
+}));
